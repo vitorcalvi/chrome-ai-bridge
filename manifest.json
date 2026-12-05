@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome AI Bridge",
+  "version": "0.1.0",
+  "description": "Route AI tasks between selected Chrome tabs.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*",
+        "https://www.meta.ai/*",
+        "https://meta.ai/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
